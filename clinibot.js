@@ -14,7 +14,7 @@
 
   // ── Configuración ──────────────────────────────────────────────────────────
   const API_KEY = 'AIzaSyCWPOq4yM_IRmvSHMYymZUEGI8-o8qMCPQ';
-  const MODEL   = 'gemini-2.0-flash';
+  const MODEL   = 'gemini-1.5-flash';
   const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`;
 
   const SYSTEM_PROMPT = `Eres CliniBOT, el asistente virtual oficial de CliniNut, el software SaaS de gestión nutricional con IA de Grupo Edasnut.
