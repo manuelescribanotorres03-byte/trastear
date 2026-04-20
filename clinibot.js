@@ -13,7 +13,7 @@
   'use strict';
 
   // ── Configuración ──────────────────────────────────────────────────────────
-  const API_KEY = 'AIzaSyBYwBCQbHtDWRN6Y7ZPz7Pm6ObeRnt7hX0';
+  const API_KEY = 'AIzaSyCWPOq4yM_IRmvSHMYymZUEGI8-o8qMCPQ';
   const MODEL   = 'gemini-2.0-flash';
   const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`;
 
