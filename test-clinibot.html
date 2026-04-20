@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CliniNut — Test CliniBOT</title>
+  <title>CliniNut — CliniBOT</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -121,7 +121,7 @@
     .section-title { text-align: center; font-size: 28px; font-weight: 800; margin-bottom: 8px; }
     .section-sub { text-align: center; color: #64748b; margin-bottom: 44px; font-size: 16px; }
 
-    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
     .plan-card {
       background: #fff;
       border-radius: 18px;
@@ -233,7 +233,7 @@
   <ul class="nav-links">
     <li><a href="#planes">Planes</a></li>
     <li><a href="#ia">Módulos IA</a></li>
-    <li><a href="#">Contacto</a></li>
+    <li><a href="#contacto">Contacto</a></li>
   </ul>
   <a href="#" class="nav-cta">Prueba gratis</a>
 </nav>
@@ -260,19 +260,20 @@
     <div class="plan-card">
       <div class="plan-name">Freemium</div>
       <div class="plan-price">0 €<span>/mes</span></div>
-      <p class="plan-desc">Perfecto para nutricionistas que empiezan.</p>
+      <p class="plan-desc">Perfecto para nutricionistas que empiezan. Sin tarjeta.</p>
       <ul class="plan-features">
         <li>Hasta 25 pacientes activos</li>
-        <li>Gestión de historiales</li>
-        <li>Planes nutricionales básicos</li>
-        <li>Acceso desde cualquier dispositivo</li>
+        <li>Agenda básica</li>
+        <li>Menús básicos</li>
+        <li>Consultas online</li>
+        <li>Soporte por email</li>
       </ul>
     </div>
 
     <div class="plan-card featured">
       <div class="plan-name">InfinitIA</div>
       <div class="plan-price">45 €<span>/mes</span></div>
-      <p class="plan-desc">Para clínicas y profesionales en crecimiento.</p>
+      <p class="plan-desc">Para clínicas y profesionales en crecimiento. Sin permanencia · Garantía 30 días.</p>
       <ul class="plan-features">
         <li>Pacientes ilimitados</li>
         <li>Todo lo del plan Freemium</li>
@@ -280,6 +281,19 @@
         <li>Módulo MenuIA incluido</li>
         <li>Módulo TherapIA incluido</li>
         <li>Soporte prioritario</li>
+        <li>31,50 €/mes con descuento colegiados</li>
+      </ul>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-name">Personalizado</div>
+      <div class="plan-price" style="font-size:26px;margin-top:16px;">A medida</div>
+      <p class="plan-desc">Para multiclínica o equipos de varios profesionales.</p>
+      <ul class="plan-features">
+        <li>Varios profesionales o sedes</li>
+        <li>Precio según necesidades</li>
+        <li>Todos los módulos disponibles</li>
+        <li>Soporte dedicado</li>
       </ul>
     </div>
 
@@ -297,7 +311,7 @@
         <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
       </div>
       <div class="module-name">ConnectIA</div>
-      <p class="module-desc">Automatiza la comunicación con tus pacientes: recordatorios, seguimiento y mensajes personalizados con IA.</p>
+      <p class="module-desc">Chat en tiempo real con pacientes, videollamadas integradas y acceso al historial completo desde la misma plataforma.</p>
     </div>
 
     <div class="module-card">
@@ -313,7 +327,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 17.93V18a1 1 0 00-2 0v1.93C7.06 19.44 4.56 16.94 4.07 14H6a1 1 0 000-2H4.07C4.56 9.06 7.06 6.56 10 6.07V8a1 1 0 002 0V6.07C15.94 6.56 18.44 9.06 18.93 12H17a1 1 0 000 2h1.93c-.49 2.94-2.99 5.44-5.93 5.93z"/></svg>
       </div>
       <div class="module-name">TherapIA</div>
-      <p class="module-desc">Asistente de terapia nutricional: analiza el progreso, ajusta tratamientos y recomienda mejoras basadas en evidencia.</p>
+      <p class="module-desc">Asistente clínico que analiza síntomas, propone protocolos de tratamiento y recomendaciones de suplementación natural basadas en evidencia.</p>
     </div>
 
   </div>
@@ -324,12 +338,41 @@
   <div class="cta-inner">
     <h2>¿Tienes dudas? Pregúntale a CliniBOT</h2>
     <p>Nuestro asistente virtual está disponible ahora mismo.<br/>Haz clic en el botón verde de la esquina inferior derecha.</p>
-    <a href="#">Solicitar demo personalizada</a>
+    <a href="mailto:info@edasnut.es">Solicitar demo personalizada</a>
   </div>
 </div>
 
+<!-- Contacto -->
+<section class="section" id="contacto" style="padding-top:0;">
+  <h2 class="section-title">Contacto</h2>
+  <p class="section-sub">Estamos aquí para ayudarte.</p>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;">
+    <div class="module-card" style="max-width:280px;text-align:center;">
+      <div class="module-icon" style="margin:0 auto 16px;">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <div class="module-name">Email</div>
+      <p class="module-desc"><a href="mailto:info@edasnut.es" style="color:#00b894;text-decoration:none;">info@edasnut.es</a></p>
+    </div>
+    <div class="module-card" style="max-width:280px;text-align:center;">
+      <div class="module-icon" style="margin:0 auto 16px;">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </div>
+      <div class="module-name">Teléfono</div>
+      <p class="module-desc"><a href="tel:+34650566052" style="color:#00b894;text-decoration:none;">650 566 052</a></p>
+    </div>
+    <div class="module-card" style="max-width:280px;text-align:center;">
+      <div class="module-icon" style="margin:0 auto 16px;">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <div class="module-name">Dirección</div>
+      <p class="module-desc">C/ Comunidad de Madrid 41, Local 1<br/>Las Rozas de Madrid</p>
+    </div>
+  </div>
+</section>
+
 <footer>
-  &copy; 2025 Grupo Edasnut · CliniNut — Página de prueba para CliniBOT
+  &copy; 2025 Grupo Edasnut · CliniNut
 </footer>
 
 <!-- CliniBOT widget -->
