@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CliniNut — Test CliniBOT</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0fafa;
+      color: #1e2a35;
+      min-height: 100vh;
+    }
+
+    /* Nav */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e8f5f3;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #00b894;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon svg { width: 20px; height: 20px; fill: #fff; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #4a5568; font-size: 14px; font-weight: 500; transition: color .15s; }
+    .nav-links a:hover { color: #00b894; }
+    .nav-cta {
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity .15s, transform .15s;
+    }
+    .nav-cta:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e6faf6;
+      color: #00977a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #00b894; }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    h1 span { background: linear-gradient(135deg, #00b894, #00cec9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { font-size: 18px; color: #64748b; max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      color: #fff;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 16px rgba(0,184,148,.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(0,184,148,.4); }
+    .btn-ghost {
+      background: #fff;
+      color: #00b894;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid #b2ebdf;
+      transition: border-color .15s, background .15s;
+    }
+    .btn-ghost:hover { border-color: #00b894; background: #f0fdf9; }
+
+    /* Planes */
+    .section { max-width: 960px; margin: 0 auto; padding: 60px 24px; }
+    .section-title { text-align: center; font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .section-sub { text-align: center; color: #64748b; margin-bottom: 44px; font-size: 16px; }
+
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .plan-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 32px 28px;
+      border: 2px solid #e8f5f3;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .plan-card:hover { border-color: #00b894; box-shadow: 0 8px 32px rgba(0,184,148,.12); transform: translateY(-3px); }
+    .plan-card.featured {
+      border-color: #00b894;
+      background: linear-gradient(160deg, #f0fdf9, #fff);
+      position: relative;
+      overflow: hidden;
+    }
+    .plan-card.featured::before {
+      content: 'Más popular';
+      position: absolute;
+      top: 18px; right: -24px;
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 32px;
+      transform: rotate(45deg);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .plan-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .plan-price { font-size: 38px; font-weight: 800; color: #00b894; line-height: 1; margin: 12px 0 4px; }
+    .plan-price span { font-size: 16px; font-weight: 500; color: #94a3b8; }
+    .plan-desc { font-size: 13px; color: #64748b; margin-bottom: 20px; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .plan-features li { display: flex; gap: 9px; font-size: 14px; align-items: flex-start; }
+    .plan-features li::before { content: '✓'; color: #00b894; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    /* Módulos IA */
+    .modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .module-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px 24px;
+      border: 1px solid #e8f5f3;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .module-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
+    .module-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .module-icon svg { width: 24px; height: 24px; fill: #fff; }
+    .module-name { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .module-desc { font-size: 14px; color: #64748b; line-height: 1.55; }
+
+    /* CTA Banner */
+    .cta-banner {
+      max-width: 960px; margin: 0 auto 80px; padding: 0 24px;
+    }
+    .cta-inner {
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      border-radius: 20px;
+      padding: 52px 48px;
+      text-align: center;
+      color: #fff;
+    }
+    .cta-inner h2 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+    .cta-inner p { opacity: .9; margin-bottom: 28px; font-size: 16px; }
+    .cta-inner a {
+      background: #fff;
+      color: #00b894;
+      padding: 13px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .15s;
+    }
+    .cta-inner a:hover { transform: scale(1.03); }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: #94a3b8;
+      border-top: 1px solid #e8f5f3;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 16px; }
+      .nav-links { display: none; }
+      .hero { padding: 56px 16px 40px; }
+      .section { padding: 48px 16px; }
+      .cta-inner { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navegación -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 7.5 2 13a10 10 0 0010 10 10 10 0 0010-10C22 7.5 17.5 3 12 3m0 2c4.42 0 8 3.58 8 8a8 8 0 01-8 8 8 8 0 01-8-8 8 8 0 018-8m-1 3v5l4.25 2.52.77-1.28-3.52-2.09V8H11z"/></svg>
+    </div>
+    CliniNut
+  </a>
+  <ul class="nav-links">
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#ia">Módulos IA</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Prueba gratis</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="badge"><span class="badge-dot"></span>Software para nutricionistas</div>
+  <h1>Gestión nutricional<br/>con <span>inteligencia artificial</span></h1>
+  <p class="subtitle">
+    CliniNut es la plataforma SaaS que automatiza la gestión de pacientes, menús y comunicación para nutricionistas y clínicas.
+  </p>
+  <div class="hero-btns">
+    <a href="#" class="btn-primary">Empezar gratis</a>
+    <a href="#" class="btn-ghost">Ver demo</a>
+  </div>
+</section>
+
+<!-- Planes -->
+<section class="section" id="planes">
+  <h2 class="section-title">Planes y precios</h2>
+  <p class="section-sub">Empieza gratis. Escala cuando lo necesites.</p>
+  <div class="plans">
+
+    <div class="plan-card">
+      <div class="plan-name">Freemium</div>
+      <div class="plan-price">0 €<span>/mes</span></div>
+      <p class="plan-desc">Perfecto para nutricionistas que empiezan.</p>
+      <ul class="plan-features">
+        <li>Hasta 25 pacientes activos</li>
+        <li>Gestión de historiales</li>
+        <li>Planes nutricionales básicos</li>
+        <li>Acceso desde cualquier dispositivo</li>
+      </ul>
+    </div>
+
+    <div class="plan-card featured">
+      <div class="plan-name">InfinitIA</div>
+      <div class="plan-price">45 €<span>/mes</span></div>
+      <p class="plan-desc">Para clínicas y profesionales en crecimiento.</p>
+      <ul class="plan-features">
+        <li>Pacientes ilimitados</li>
+        <li>Todo lo del plan Freemium</li>
+        <li>Módulo ConnectIA incluido</li>
+        <li>Módulo MenuIA incluido</li>
+        <li>Módulo TherapIA incluido</li>
+        <li>Soporte prioritario</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- Módulos IA -->
+<section class="section" id="ia">
+  <h2 class="section-title">Módulos de IA</h2>
+  <p class="section-sub">Disponibles en el plan InfinitIA.</p>
+  <div class="modules">
+
+    <div class="module-card">
+      <div class="module-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      </div>
+      <div class="module-name">ConnectIA</div>
+      <p class="module-desc">Automatiza la comunicación con tus pacientes: recordatorios, seguimiento y mensajes personalizados con IA.</p>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">
+        <svg viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-1.94-.59-3.1-1.64-4.14C13.2 9.75 9.53 9 7.5 9c-2.03 0-5.7.75-6.89 1.85C-.44 11.89-1.03 13.05-1.03 15v.01H16.03V14.99z"/></svg>
+      </div>
+      <div class="module-name">MenuIA</div>
+      <p class="module-desc">Genera menús nutricionales personalizados en segundos, adaptados a los objetivos y restricciones de cada paciente.</p>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 17.93V18a1 1 0 00-2 0v1.93C7.06 19.44 4.56 16.94 4.07 14H6a1 1 0 000-2H4.07C4.56 9.06 7.06 6.56 10 6.07V8a1 1 0 002 0V6.07C15.94 6.56 18.44 9.06 18.93 12H17a1 1 0 000 2h1.93c-.49 2.94-2.99 5.44-5.93 5.93z"/></svg>
+      </div>
+      <div class="module-name">TherapIA</div>
+      <p class="module-desc">Asistente de terapia nutricional: analiza el progreso, ajusta tratamientos y recomienda mejoras basadas en evidencia.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="cta-inner">
+    <h2>¿Tienes dudas? Pregúntale a CliniBOT</h2>
+    <p>Nuestro asistente virtual está disponible ahora mismo.<br/>Haz clic en el botón verde de la esquina inferior derecha.</p>
+    <a href="#">Solicitar demo personalizada</a>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Grupo Edasnut · CliniNut — Página de prueba para CliniBOT
+</footer>
+
+<!-- CliniBOT widget -->
+<script src="clinibot.js"></script>
+
+</body>
+</html>
